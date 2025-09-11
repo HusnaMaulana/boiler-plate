@@ -1,0 +1,49 @@
+/* src/components/AuthForms/AuthForms.module.css */
+
+.wrapper {
+	/* full viewport */
+	min-height: 100vh;
+	width: 100%;
+	/* layout dua kolom: kiri form fix, kanan gambar fleksibel */
+	display: grid;
+	grid-template-columns: 480px 1fr;
+
+	background-image: url("https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.form {
+	border-right: 1px solid
+		light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-7));
+	min-height: 100vh;
+	/* kolom kiri fix width, jangan dipersempit */
+	width: 480px;
+	max-width: none;
+
+	padding: 80px 30px 30px;
+	border-radius: 0;
+}
+
+/* Mobile: jadikan satu kolom, form full width, hide border-right */
+@media (max-width: var(--mantine-breakpoint-sm)) {
+	.wrapper {
+		grid-template-columns: 1fr;
+		background-position: right center;
+	}
+	.form {
+		width: 100%;
+		max-width: 100%;
+		border-right: none;
+	}
+}
+
+.title {
+	color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
+	font-family: Outfit, var(--mantine-font-family);
+	font-weight: 500;
+	text-align: center;
+	margin-top: var(--mantine-spacing-md);
+	margin-bottom: 50px;
+}
