@@ -49,10 +49,7 @@ pnpm install
 
 ## buat file env.
 
-<<<<<<< HEAD
 ```bash
-=======
->>>>>>> 3dbb807774c168f877ded69caf7386ba0eb5ce6b
 cp .env.example .env.local
 ```
 
@@ -60,19 +57,16 @@ cp .env.example .env.local
 
 ## ▶️ Menjalankan
 
+````bash
 ```bash
 Dev:
 pnpm dev
-```
+````
 
 ---
 
-<<<<<<< HEAD
 ## Build & Start (production):
 
-=======
-Build & Start (production):
->>>>>>> 3dbb807774c168f877ded69caf7386ba0eb5ce6b
 ```bash
 pnpm build
 pnpm start
