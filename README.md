@@ -53,7 +53,7 @@ cp .env.example .env.local
 
 ---
 
-## ▶️ Menjalankan
+## ▶️ Cara Menjalankan
 
 ```bash
 Dev:
