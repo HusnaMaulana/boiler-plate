@@ -2,10 +2,9 @@
 
 Boilerplate **Next.js 15** siap pakai untuk aplikasi Frontend modern:
 
-- **App Router** + **RSC (Server Components)**
+- **App Router** 
 - **Mantine v8** (UI) + CSS Modules
-- **Turbopack** (build/dev cepat)
-- **Auth mock** berbasis **JWT cookie (httpOnly)**, mudah diganti ke BE beneran
+- **Auth mock** berbasis **JWT cookie (httpOnly)**
 - **Proteksi route** via `middleware.ts`
 - **Dashboard layout** dengan **Navbar** dan **Header** siap styling
 
@@ -25,7 +24,6 @@ Boilerplate **Next.js 15** siap pakai untuk aplikasi Frontend modern:
   - **Navbar** vertikal + **Header** (search & avatar)
 - **Siap integrasi BE**
   - Cukup ganti implementasi di `authService.ts` atau route `/api/auth/login`
-  - Flow halaman tidak perlu diubah
 
 ---
 
@@ -35,7 +33,7 @@ Boilerplate **Next.js 15** siap pakai untuk aplikasi Frontend modern:
 - **TypeScript**
 - **Mantine v8** (+ `@tabler/icons-react`, `@mantinex/mantine-logo`)
 - **pnpm**
-- (Opsional) **Tailwind CSS** bila dipilih saat init project
+- **Tailwind CSS** bila dipilih saat init project
 
 ---
 
