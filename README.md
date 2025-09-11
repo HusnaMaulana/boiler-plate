@@ -1,6 +1,6 @@
 # Next.js Boilerplate — App Router + Mantine
 
-Boilerplate **Next.js 15** siap pakai untuk aplikasi Frontend modern:
+Boilerplate **Next.js 15** siap pakai untuk aplikasi Frontend:
 
 - **App Router** 
 - **Mantine v8** (UI) + CSS Modules
