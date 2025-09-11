@@ -1,4 +1,4 @@
-# Next.js Boilerplate — App Router + Mantine + Turbopack
+# Next.js Boilerplate — App Router + Mantine
 
 Boilerplate **Next.js 15** siap pakai untuk aplikasi Frontend modern:
 
