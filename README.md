@@ -75,37 +75,39 @@ pnpm start
 
 ## Struktur Direktori
 
+```bash
 src/
-app/
-api/
-auth/
-login/route.ts # verifikasi mock -> set JWT cookie -> redirect
-me/route.ts # kembalikan payload JWT (cek login)
-auth/
-page.tsx # redirect ke /auth/login
-login/page.tsx # RSC, form -> /api/auth/login
-logout/route.ts # hapus cookie, redirect ke login (GET/POST)
-dashboard/
-layout.tsx # Navbar + Header + kanvas konten
-page.tsx # halaman dashboard awal
-layout.tsx # Root layout (Mantine Provider, ColorSchemeScript)
-globals.css
-components/
-AuthForms/
-AuthForms.tsx
-AuthForms.module.css
-Header/
-TopHeader.tsx
-TopHeader.module.css
-Navbar/
-Navbar.tsx
-Navbar.module.css
-lib/
-jwt.ts # sign/verify JWT (jose)
-authService.ts # switch MOCK/REAL tergantung USE_MOCK_AUTH
-mock/
-user.ts # kredensial demo: admin@demo.com / secret123
-middleware.ts # proteksi route & redirect
+  app/
+    api/
+      auth/
+        login/route.ts     # verifikasi mock -> set JWT cookie -> redirect
+        me/route.ts        # kembalikan payload JWT (cek login)
+    auth/
+      page.tsx             # redirect ke /auth/login
+      login/page.tsx       # RSC, form -> /api/auth/login
+      logout/route.ts      # hapus cookie, redirect ke login (GET/POST)
+    dashboard/
+      layout.tsx           # Navbar + Header + kanvas konten
+      page.tsx             # halaman dashboard awal
+    layout.tsx             # Root layout (Mantine Provider, ColorSchemeScript)
+    globals.css
+  components/
+    AuthForms/
+      AuthForms.tsx
+      AuthForms.module.css
+    Header/
+      TopHeader.tsx
+      TopHeader.module.css
+    Navbar/
+      Navbar.tsx
+      Navbar.module.css
+  lib/
+    jwt.ts                 # sign/verify JWT (jose)
+    authService.ts         # switch MOCK/REAL tergantung USE_MOCK_AUTH
+    mock/
+      user.ts              # kredensial demo: admin@demo.com / secret123
+middleware.ts              # proteksi route & redirect
+```
 
 ---
 
@@ -114,14 +116,16 @@ middleware.ts # proteksi route & redirect
 **1. Login**: /auth/login kirim form ke /api/auth/login
 
 **2. Route** login:
--Validasi (mock via authService)
--Tanda tangani JWT (signAuthToken) → cookies().set("auth_token", ...)
--Redirect ke /dashboard atau next param
+
+- Validasi (mock via authService)
+- Tanda tangani JWT (signAuthToken) → cookies().set("auth_token", ...)
+- Redirect ke /dashboard atau next param
 
 **3. Middleware**:
--Tanpa token valid → blokir /dashboard\*, redirect ke /auth/login
--Dengan token → blokir /auth/\* (kecuali /auth/logout)
--Logout: /auth/logout hapus cookie → redirect ke /auth/login
+
+- Tanpa token valid → blokir /dashboard\*, redirect ke /auth/login
+- Dengan token → blokir /auth/\* (kecuali /auth/logout)
+- Logout: /auth/logout hapus cookie → redirect ke /auth/login
 
 ---
 
