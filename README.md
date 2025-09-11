@@ -47,16 +47,21 @@ pnpm install
 ---
 
 ## buat file env.
+
 cp .env.example .env.local
 
 ---
 
 ▶️ Menjalankan
 
+```bash
 Dev:
 pnpm dev
 
+---
+
 Build & Start (production):
+```bash
 pnpm build
 pnpm start
 ```
