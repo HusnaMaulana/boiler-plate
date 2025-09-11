@@ -57,11 +57,10 @@ cp .env.example .env.local
 
 ## ▶️ Menjalankan
 
-````bash
 ```bash
 Dev:
 pnpm dev
-````
+```
 
 ---
 
