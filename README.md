@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Boilerplate — App Router + Mantine + Turbopack
 
-## Getting Started
+Boilerplate **Next.js 15** siap pakai untuk aplikasi Frontend modern:
 
-First, run the development server:
+- **App Router** + **RSC (Server Components)**
+- **Mantine v8** (UI) + CSS Modules
+- **Turbopack** (build/dev cepat)
+- **Auth mock** berbasis **JWT cookie (httpOnly)**, mudah diganti ke BE beneran
+- **Proteksi route** via `middleware.ts`
+- **Dashboard layout** dengan **Navbar** dan **Header** siap styling
+
+> Dibuat dengan `pnpm`, struktur `src/`, alias import `@/*`.
+
+---
+
+## 🚀 Fitur Utama
+
+- **Auth (Mock)**
+  - `/auth/login` (RSC) mengirim form ke `/api/auth/login`
+  - `/auth/logout` (GET/POST) hapus cookie dan redirect ke login
+  - `/api/auth/me` untuk cek payload token
+  - **Middleware** memproteksi `/dashboard/*`, redirect `/` sesuai status login
+- **UI**
+  - Komponen **AuthForm** (Client) dengan background image
+  - **Navbar** vertikal + **Header** (search & avatar)
+- **Siap integrasi BE**
+  - Cukup ganti implementasi di `authService.ts` atau route `/api/auth/login`
+  - Flow halaman tidak perlu diubah
+
+---
+
+## 🧩 Tech Stack
+
+- **Next.js 15.x** (App Router, RSC)
+- **TypeScript**
+- **Mantine v8** (+ `@tabler/icons-react`, `@mantinex/mantine-logo`)
+- **pnpm**
+- (Opsional) **Tailwind CSS** bila dipilih saat init project
+
+---
+
+## 📦 Instalasi
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+
+# Create Environmental file
+cp .env.example .env.local
+
+# How to turn
+pnpm run dev
+
+# How to build
+pnpm build
+pnpm run start
+
+# Struktur Direktori
+src/
+  app/
+    api/
+      auth/
+        login/route.ts     # verifikasi mock -> set JWT cookie -> redirect
+        me/route.ts        # kembalikan payload JWT (cek login)
+    auth/
+      page.tsx             # redirect ke /auth/login
+      login/page.tsx       # RSC, form -> /api/auth/login
+      logout/route.ts      # hapus cookie, redirect ke login (GET/POST)
+    dashboard/
+      layout.tsx           # Navbar + Header + kanvas konten
+      page.tsx             # halaman dashboard awal
+    layout.tsx             # Root layout (Mantine Provider, ColorSchemeScript)
+    globals.css
+  components/
+    AuthForms/
+      AuthForms.tsx
+      AuthForms.module.css
+    Header/
+      TopHeader.tsx
+      TopHeader.module.css
+    Navbar/
+      Navbar.tsx
+      Navbar.module.css
+  lib/
+    jwt.ts                 # sign/verify JWT (jose)
+    authService.ts         # switch MOCK/REAL tergantung USE_MOCK_AUTH
+    mock/
+      user.ts              # kredensial demo: admin@demo.com / secret123
+middleware.ts              # proteksi route & redirect
+
+🔐 Alur Auth Singkat
+
+Login: /auth/login kirim form ke /api/auth/login
+Route login:
+Validasi (mock via authService)
+Tanda tangani JWT (signAuthToken) → cookies().set("auth_token", ...)
+Redirect ke /dashboard atau next param
+Middleware:
+Tanpa token valid → blokir /dashboard*, redirect ke /auth/login
+Dengan token → blokir /auth/* (kecuali /auth/logout)
+Logout: /auth/logout hapus cookie → redirect ke /auth/login
+
+#Kredensial Demo
+Email:    admin@demo.com
+Password: secret123
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
